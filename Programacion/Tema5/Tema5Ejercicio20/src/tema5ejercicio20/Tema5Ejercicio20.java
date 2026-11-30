@@ -22,10 +22,11 @@ public class Tema5Ejercicio20 {
     public static void ejecutarOpcion(int opcion){
         switch(opcion){
             case 1:
-                Cuenta cuenta1 = new Cuenta();
+                Cuenta cuenta = new Cuenta();
                 break;
             case 2:
-                Cuenta cuenta2 = new Cuenta(cuenta2.ingresar());
+                Cuenta cuenta = new Cuenta();
+                
                 break;
                 
                 

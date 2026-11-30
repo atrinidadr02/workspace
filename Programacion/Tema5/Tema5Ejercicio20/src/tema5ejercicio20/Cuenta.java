@@ -25,8 +25,14 @@ public class Cuenta {
     //Otros métodos
     public double ingresar(){
         Scanner entrada = new Scanner(System.in);
+        double ingreso = entrada.nextDouble();
+        
         System.out.println("Introduce la cantidad de dinero que desea ingresar: ");
-        saldo = saldo + entrada.nextDouble();
+        if(ingreso>0){
+           saldo = saldo + ingreso; 
+        }else{
+            System.out.println("Ingreso rechazado, ingreso menor de 0 euros");
+        }    
         return saldo;
     }
     public double retirar(){
