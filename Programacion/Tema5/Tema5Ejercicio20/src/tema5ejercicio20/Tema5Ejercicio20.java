@@ -1,12 +1,18 @@
 package tema5ejercicio20;
 
+import java.util.Scanner;
+
 public class Tema5Ejercicio20 {
 
     public static void main(String[] args) {
-        int opcion=0;
-        
-        mostrarMenu();
-        ejecutarOpcion(opcion);
+        Scanner entrada = new Scanner(System.in);
+        int opcion;
+        do{
+            mostrarMenu();
+            opcion = entrada.nextInt();
+            ejecutarOpcion(opcion); 
+        }while(opcion!=6);
+
     }
     
     public static void mostrarMenu(){
@@ -20,17 +26,48 @@ public class Tema5Ejercicio20 {
     }
     
     public static void ejecutarOpcion(int opcion){
+        Cuenta cuenta = null;
         switch(opcion){
             case 1:
-                Cuenta cuenta = new Cuenta();
-                break;
-            case 2:
-                Cuenta cuenta = new Cuenta();
-                
+                cuenta = new Cuenta();
+                cuenta.setSaldo(0);
                 break;
                 
+            case 2: 
+                cuenta = new Cuenta();
+                cuenta.setSaldo(cuenta.ingresar());
+                break;
                 
+            case 3:
+                if(cuenta != null){
+                    cuenta.setSaldo(cuenta.ingresar());
+                }else{
+                    System.out.println("Debes crear una cuenta antes");
+                }
+                break;
+                
+            case 4:
+                if(cuenta != null){
+                    cuenta.setSaldo(cuenta.retirar());
+                }else{
+                    System.out.println("Debes crear una cuenta antes");
+                }
+                break;
+                
+            case 5:
+                if(cuenta != null){
+                    cuenta.mostrarSaldo();
+                }else{
+                    System.out.println("Debes crear una cuenta antes");
+                }
+                break;
+                
+            case 6:
+                System.out.println("Saliendo del cajero ...");
+                break;
+                
+            default:
+                System.out.println("Opción no valida, debes seleccionar una opción válida en el menu");                              
         }
-    }
-    
+    }    
 }

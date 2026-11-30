@@ -25,9 +25,10 @@ public class Cuenta {
     //Otros métodos
     public double ingresar(){
         Scanner entrada = new Scanner(System.in);
-        double ingreso = entrada.nextDouble();
+        double ingreso;
         
         System.out.println("Introduce la cantidad de dinero que desea ingresar: ");
+        ingreso = entrada.nextDouble();
         if(ingreso>0){
            saldo = saldo + ingreso; 
         }else{
@@ -37,8 +38,12 @@ public class Cuenta {
     }
     public double retirar(){
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Introduce la cantidad de dinero que desea retirar: ");        
-        saldo = saldo - entrada.nextDouble();
+        double retiro;
+        
+        System.out.println("Introduce la cantidad de dinero que desea retirar: ");
+        retiro = entrada.nextDouble();
+        saldo = saldo - retiro;
+        
         return saldo;
     }
     
