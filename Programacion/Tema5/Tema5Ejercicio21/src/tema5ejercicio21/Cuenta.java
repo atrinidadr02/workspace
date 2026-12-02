@@ -23,17 +23,16 @@ public class Cuenta {
     }
     
     //Otros métodos
-    public double ingresar(){
+    public static double pedirCantidad(){
         Scanner entrada = new Scanner(System.in);
-        double ingreso;
         
-        System.out.println("Introduce la cantidad de dinero que desea ingresar: ");
-        ingreso = entrada.nextDouble();
-        if(ingreso>0){
-           saldo = saldo + ingreso; 
-        }else{
-            System.out.println("Ingreso rechazado, ingreso menor de 0 euros");
-        }    
+        System.out.println("Escribe la cantidad que desee");
+        double cantidad = entrada.nextDouble();
+        
+        return cantidad;
+    }
+    public double ingresar(){
+        saldo = saldo + pedirCantidad();   
         return saldo;
     }
     public double retirar(){

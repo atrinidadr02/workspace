@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Tema5Ejercicio21 {
     
-    static Cuenta cuenta = null;
+    static CuentaClave cuenta = null;
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         int opcion;
@@ -26,15 +26,25 @@ public class Tema5Ejercicio21 {
         System.out.println("  6-Salir");
     }
     
+    public static String pedirClave(){
+        Scanner entrada = new Scanner(System.in);
+        
+        System.out.println("Introduce una clave");
+        String clave = entrada.nextLine();
+        
+        return clave;
+    }
+    
     public static void ejecutarOpcion(int opcion){
         switch(opcion){
             case 1:
-                cuenta = new Cuenta();
-                cuenta.setSaldo(0);
+                cuenta = new CuentaClave();
+                cuenta.setClave(pedirClave());
                 break;
                 
             case 2: 
-                cuenta = new Cuenta();
+                cuenta = new CuentaClave();
+                cuenta.setClave(pedirClave());
                 cuenta.setSaldo(cuenta.ingresar());
                 break;
                 
