@@ -3,7 +3,8 @@ package tema5ejercicio20;
 import java.util.Scanner;
 
 public class Tema5Ejercicio20 {
-
+    
+    static Cuenta cuenta = null;
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         int opcion;
@@ -26,7 +27,6 @@ public class Tema5Ejercicio20 {
     }
     
     public static void ejecutarOpcion(int opcion){
-        Cuenta cuenta = null;
         switch(opcion){
             case 1:
                 cuenta = new Cuenta();
