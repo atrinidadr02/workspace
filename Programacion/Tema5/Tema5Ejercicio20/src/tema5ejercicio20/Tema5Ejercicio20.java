@@ -3,8 +3,7 @@ package tema5ejercicio20;
 import java.util.Scanner;
 
 public class Tema5Ejercicio20 {
-    
-    static Cuenta cuenta = null;
+    static Cuenta cuenta = null;    
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         int opcion;
@@ -26,6 +25,16 @@ public class Tema5Ejercicio20 {
         System.out.println("  6-Salir");
     }
     
+    public static double pedirNumero(){
+        Scanner entrada = new Scanner(System.in);
+        double dinero;
+        
+        System.out.println("Introduce la cantidad que desee: ");
+        dinero = entrada.nextDouble();
+        
+        return dinero;
+    }
+    
     public static void ejecutarOpcion(int opcion){
         switch(opcion){
             case 1:
@@ -35,12 +44,14 @@ public class Tema5Ejercicio20 {
                 
             case 2: 
                 cuenta = new Cuenta();
-                cuenta.setSaldo(cuenta.ingresar());
+                System.out.println("Ingresa la cantidad inicial de tu cuenta");
+                cuenta.setSaldo(pedirNumero());
                 break;
                 
             case 3:
                 if(cuenta != null){
-                    cuenta.setSaldo(cuenta.ingresar());
+                    System.out.println("Modo ingreso activado");
+                    cuenta.setSaldo(cuenta.ingresar(pedirNumero()));
                 }else{
                     System.out.println("Debes crear una cuenta antes");
                 }
@@ -48,7 +59,8 @@ public class Tema5Ejercicio20 {
                 
             case 4:
                 if(cuenta != null){
-                    cuenta.setSaldo(cuenta.retirar());
+                    System.out.println("Modo retiro activado");
+                    cuenta.setSaldo(cuenta.retirar(pedirNumero()));
                 }else{
                     System.out.println("Debes crear una cuenta antes");
                 }

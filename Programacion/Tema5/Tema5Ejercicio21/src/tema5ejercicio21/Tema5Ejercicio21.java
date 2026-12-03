@@ -3,7 +3,6 @@ package tema5ejercicio21;
 import java.util.Scanner;
 
 public class Tema5Ejercicio21 {
-    
     static CuentaClave cuenta = null;
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
@@ -26,11 +25,22 @@ public class Tema5Ejercicio21 {
         System.out.println("  6-Salir");
     }
     
+    public static double pedirNumero(){
+        Scanner entrada = new Scanner(System.in);
+        double dinero;
+        
+        System.out.println("Introduce la cantidad que desee: ");
+        dinero = entrada.nextDouble();
+        
+        return dinero;
+    }
+    
     public static String pedirClave(){
         Scanner entrada = new Scanner(System.in);
+        String clave;
         
-        System.out.println("Introduce una clave");
-        String clave = entrada.nextLine();
+        System.out.println("Introduce la clave que desee: ");
+        clave = entrada.nextLine();
         
         return clave;
     }
@@ -39,18 +49,23 @@ public class Tema5Ejercicio21 {
         switch(opcion){
             case 1:
                 cuenta = new CuentaClave();
-                cuenta.setClave(pedirClave());
+                pedirClave();
+                cuenta.setSaldo(0);
+                System.out.println("Cuenta creada con exito");
                 break;
                 
             case 2: 
                 cuenta = new CuentaClave();
-                cuenta.setClave(pedirClave());
-                cuenta.setSaldo(cuenta.ingresar());
+                pedirClave();
+                System.out.println("Ingresa la cantidad inicial de tu cuenta");
+                cuenta.setSaldo(pedirNumero());
+                System.out.println("Cuenta creada con exito");
                 break;
                 
             case 3:
                 if(cuenta != null){
-                    cuenta.setSaldo(cuenta.ingresar());
+                    System.out.println("Modo ingreso activado");
+                    cuenta.setSaldo(cuenta.ingresar(pedirNumero()));
                 }else{
                     System.out.println("Debes crear una cuenta antes");
                 }
@@ -58,7 +73,8 @@ public class Tema5Ejercicio21 {
                 
             case 4:
                 if(cuenta != null){
-                    cuenta.setSaldo(cuenta.retirar());
+                    System.out.println("Modo retiro activado");
+                    cuenta.setSaldo(cuenta.retirar(pedirNumero()));
                 }else{
                     System.out.println("Debes crear una cuenta antes");
                 }

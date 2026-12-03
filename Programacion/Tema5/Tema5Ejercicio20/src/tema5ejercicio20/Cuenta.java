@@ -1,7 +1,5 @@
 package tema5ejercicio20;
 
-import java.util.Scanner;
-
 public class Cuenta {
     //Atributo
     private double saldo;
@@ -23,12 +21,7 @@ public class Cuenta {
     }
     
     //Otros métodos
-    public double ingresar(){
-        Scanner entrada = new Scanner(System.in);
-        double ingreso;
-        
-        System.out.println("Introduce la cantidad de dinero que desea ingresar: ");
-        ingreso = entrada.nextDouble();
+    public double ingresar(double ingreso){
         if(ingreso>0){
            saldo = saldo + ingreso; 
         }else{
@@ -36,12 +29,7 @@ public class Cuenta {
         }    
         return saldo;
     }
-    public double retirar(){
-        Scanner entrada = new Scanner(System.in);
-        double retiro;
-        
-        System.out.println("Introduce la cantidad de dinero que desea retirar: ");
-        retiro = entrada.nextDouble();
+    public double retirar(double retiro){
         saldo = saldo - retiro;
         
         return saldo;

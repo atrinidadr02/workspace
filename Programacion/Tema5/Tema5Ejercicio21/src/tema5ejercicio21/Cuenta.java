@@ -1,7 +1,5 @@
 package tema5ejercicio21;
 
-import java.util.Scanner;
-
 public class Cuenta {
     //Atributo
     private double saldo;
@@ -23,24 +21,15 @@ public class Cuenta {
     }
     
     //Otros métodos
-    public static double pedirCantidad(){
-        Scanner entrada = new Scanner(System.in);
-        
-        System.out.println("Escribe la cantidad que desee");
-        double cantidad = entrada.nextDouble();
-        
-        return cantidad;
-    }
-    public double ingresar(){
-        saldo = saldo + pedirCantidad();   
+    public double ingresar(double ingreso){
+        if(ingreso>0){
+           saldo = saldo + ingreso; 
+        }else{
+            System.out.println("Ingreso rechazado, ingreso menor de 0 euros");
+        }    
         return saldo;
     }
-    public double retirar(){
-        Scanner entrada = new Scanner(System.in);
-        double retiro;
-        
-        System.out.println("Introduce la cantidad de dinero que desea retirar: ");
-        retiro = entrada.nextDouble();
+    public double retirar(double retiro){
         saldo = saldo - retiro;
         
         return saldo;
@@ -53,5 +42,5 @@ public class Cuenta {
     @Override
     public String toString(){
         return "Saldo: " + saldo;
-    }    
+    }
 }

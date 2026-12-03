@@ -1,7 +1,5 @@
 package tema5ejercicio21;
 
-import java.util.Scanner;
-
 public class CuentaClave extends Cuenta{
     //Atributo subclase
     private String clave;
@@ -26,17 +24,15 @@ public class CuentaClave extends Cuenta{
     
     //Metodos subclase
     @Override
-    public double retirar(){
-//        Scanner entrada = new Scanner(System.in);
-        double retiro = 0;
-//        
-//        System.out.println("Introduce la cantidad de dinero que desea retirar: ");
-//        retiro = entrada.nextDouble();
-        if(super.getSaldo()> 0){
-            retiro = super.retirar();
+    public double retirar(double retiro){
+        if(super.getSaldo()>=retiro){
+            super.setSaldo(super.getSaldo() - retiro);
+        }else {
+            System.out.println("Retiro rechazado, se ha intentado retirar más dinero del disponible");
         }
-                
-        return retiro;
+        
+        
+        return super.getSaldo();
     }
     
     //Mostrar y toString
