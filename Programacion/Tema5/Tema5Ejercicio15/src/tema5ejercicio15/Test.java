@@ -5,7 +5,7 @@ public class Test {
     public static void main(String[] args) {
         Direccion direccion1 = new Direccion();
         Direccion direccion2 = new Direccion();
-        Direccion direccion3 = new Direccion();
+        Direccion direccion3 = new Direccion();//Creamos las 3 direcciones
         
         
         direccion1.setCalle("Calle Olivo Solo");
@@ -21,13 +21,13 @@ public class Test {
         direccion3.setCalle("Calle la Estación");
         direccion3.setCiudad("Mirabel");
         direccion3.setNumero(5);
-        direccion3.setPiso("1C");
+        direccion3.setPiso("1C");//Damos valores a todos los atributos de las 3 direcciones
         
         
         
         Empleado empleado1 = new Empleado();
         Empleado empleado2 = new Empleado();
-        Empleado empleado3 = new Empleado();
+        Empleado empleado3 = new Empleado();//Creamos los 3 empleados
         
         empleado1.setNombre("Paco Martín Corrales");
         empleado1.setSalario(1780);
@@ -38,8 +38,8 @@ public class Test {
         empleado2.setDireccion(direccion2);
         
         empleado3.setNombre("Juan Espada Trinidad");
-        empleado3.setSalario(1590);
-        empleado3.setDireccion(direccion3);
+        empleado3.setSalario(1590);//Damos valores a todos los atributos de los 3 empleados
+        empleado3.setDireccion(direccion3);//En la parte de dirección llamamos a una de las 3 creadas anteriormente
         
         
         System.out.println("EMPLEADO 1:");
@@ -47,7 +47,7 @@ public class Test {
         System.out.println("EMPLEADO 2:");
         empleado2.mostrarEmpleado();
         System.out.println("EMPLEADO 3:");
-        System.out.println(empleado3.toString());
+        System.out.println(empleado3.toString());//Mostramos todos los resultados
         
     }
     
