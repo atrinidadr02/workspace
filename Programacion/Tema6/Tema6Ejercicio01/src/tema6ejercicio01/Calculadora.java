@@ -2,22 +2,22 @@ package tema6ejercicio01;
 
 public abstract class Calculadora {
     //Atributos
-    private double num;
+    private int num;
     
     //Constructores
     public Calculadora(){
         num = 0;
     }
-    public Calculadora(double n) {
+    public Calculadora(int n) {
         num = n;
     }
     
     //Getters y Setters
-    public double getNum() {
+    public int getNum() {
         return num;
     }
 
-    public void setNum(double n) {
+    public void setNum(int n) {
         num = n;
     }
     

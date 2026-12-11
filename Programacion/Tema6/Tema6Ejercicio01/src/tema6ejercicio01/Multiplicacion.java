@@ -2,31 +2,31 @@ package tema6ejercicio01;
 
 public class Multiplicacion extends Calculadora{
     //Atributos
-    private double multiplicador;
+    private int multiplicador;
     
     //Constructores
     public Multiplicacion(){
         super();
         multiplicador = 0;
     }
-    public Multiplicacion(double m, Double n) {
+    public Multiplicacion(int n, int m) {
         super(n);
         multiplicador = m;
     }
     
     //Getters y Setters
-    public double getMultiplicador() {
+    public int getMultiplicador() {
         return multiplicador;
     }
 
-    public void setMultiplicador(double m) {
+    public void setMultiplicador(int m) {
         multiplicador = m;
     }
     
     //Otros metodos
     @Override
     public void realizarOperacion(){
-        System.out.println("La multiplicación de " + getNum() + " + " + multiplicador + " es igual a: " + (getNum() * multiplicador));
+        System.out.println("La multiplicación de " + getNum() + " x " + multiplicador + " es igual a: " + (getNum() * multiplicador));
     }
     
     //Mostrar y toString

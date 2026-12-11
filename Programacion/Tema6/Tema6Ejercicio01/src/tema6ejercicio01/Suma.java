@@ -2,24 +2,24 @@ package tema6ejercicio01;
 
 public class Suma extends Calculadora{
     //Atributos
-    private double sumando;
+    private int sumando;
     
     //Constructores
     public Suma(){
         super();
         sumando = 0;
     }
-    public Suma(double s, Double n) {
+    public Suma(int n, int s) {
         super(n);
         sumando = s;
     }
     
     //Getters y Setters
-    public double getSumando() {
+    public int getSumando() {
         return sumando;
     }
 
-    public void setSumando(double s) {
+    public void setSumando(int s) {
         sumando = s;
     }
     
